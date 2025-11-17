@@ -11,7 +11,13 @@ import Review from './components/Review.jsx';
 import Footer from './components/Footer.jsx';
 import Gallery from './components/Gallery.jsx';
 // NEW: Import the BidPage component
-import BidPage from './components/BidPage.jsx'; 
+import BidPage from './components/BidPage.jsx';
+import NotifyPage from './components/NotifyPage.jsx';
+import SaleDetailsPage from './components/SaleDetailsPage.jsx';
+import ArtistsGallery from './components/ArtistGallery.jsx';
+import ArtistDetail from './components/ArtistDetail.jsx';
+import UploadArt from './components/UploadArt.jsx';
+import SubmissionSuccess from './components/SubmissionSuccess.jsx'; 
 
 function App() {
   // NEW: State to hold the auction data, centralized in the App component
@@ -91,6 +97,24 @@ function App() {
 
         {/* NEW: Route for the specific Bid Page using the auction ID */}
         <Route path="/bid/:id" element={<BidPage auctions={auctions} />} />
+        
+        {/* NEW: Route for the Notification Page */}
+        <Route path="/notify/:id" element={<NotifyPage auctions={auctions} />} />
+        
+        {/* NEW: Route for the Sale Details Page */}
+        <Route path="/sale-details/:id" element={<SaleDetailsPage auctions={auctions} />} />
+        
+        {/* NEW: Route for the Artists Gallery Page */}
+        <Route path="/artists" element={<ArtistsGallery />} />
+        
+        {/* NEW: Route for individual Artist Detail Page */}
+        <Route path="/artist/:name" element={<ArtistDetail />} />
+        
+        {/* NEW: Route for Upload Art Page */}
+        <Route path="/upload-art" element={<UploadArt />} />
+        
+        {/* NEW: Route for Submission Success Page */}
+        <Route path="/submission-success" element={<SubmissionSuccess />} />
       </Routes>
       
       <Footer />

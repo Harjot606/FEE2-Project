@@ -1,17 +1,44 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom'; // NEW: Import useNavigate
+import { useNavigate, Link } from 'react-router-dom';
+import { FiUser } from 'react-icons/fi';
+import { Line } from 'react-chartjs-2';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+  Filler
+} from 'chart.js';
 import './Gallery.css';
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+  Filler
+);
 
 // NOTE: Since the auctions state is now lifted to App.js (for routing), 
 // we will initially keep the mock data here for the Detail View, but 
 // eventually, you should pass the auctions array as a prop from App.js.
 
-const Gallery = ({ auctions, setAuctions }) => { // MODIFIED: Added auctions/setAuctions as props
+const Gallery = ({ auctions, setAuctions }) => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedAuction, setSelectedAuction] = useState(null);
   const [actionView, setActionView] = useState(null);
+  const [priceRange, setPriceRange] = useState('all');
+  const [selectedArtist, setSelectedArtist] = useState('all');
+  const [showChart, setShowChart] = useState(true);
   
-  const navigate = useNavigate(); // NEW: Hook for navigation
+  const navigate = useNavigate();
 
   // ... (placeholderImages array remains the same) ...
   const placeholderImages = [
@@ -184,10 +211,145 @@ const Gallery = ({ auctions, setAuctions }) => { // MODIFIED: Added auctions/set
 
   const dataToUse = auctions.length > 0 ? auctions : [];
 
+  // Extract unique artists for filter
+  const uniqueArtists = [...new Set(dataToUse.map(a => a.artist))].sort();
+
+  // Helper function to parse price string to number
+  const parsePrice = (priceStr) => {
+    if (!priceStr) return 0;
+    return parseFloat(priceStr.replace(/[$,]/g, ''));
+  };
+
   const filteredAuctions = dataToUse.filter(auction => {
-    if (activeFilter === 'all') return true;
-    return auction.status === activeFilter;
+    // Status filter
+    if (activeFilter !== 'all' && auction.status !== activeFilter) return false;
+    
+    // Artist filter
+    if (selectedArtist !== 'all' && auction.artist !== selectedArtist) return false;
+    
+    // Price range filter
+    if (priceRange !== 'all') {
+      const price = parsePrice(auction.currentBid || auction.soldFor);
+      switch(priceRange) {
+        case 'under1m':
+          if (price >= 1000000) return false;
+          break;
+        case '1m-3m':
+          if (price < 1000000 || price >= 3000000) return false;
+          break;
+        case '3m-5m':
+          if (price < 3000000 || price >= 5000000) return false;
+          break;
+        case 'over5m':
+          if (price < 5000000) return false;
+          break;
+        default:
+          break;
+      }
+    }
+    
+    return true;
   });
+
+  // Generate chart data for sold auctions
+  const generateChartData = () => {
+    const soldAuctions = dataToUse
+      .filter(a => a.status === 'past')
+      .sort((a, b) => a.id - b.id);
+
+    return {
+      labels: soldAuctions.map(a => a.title.length > 15 ? a.title.substring(0, 15) + '...' : a.title),
+      datasets: [
+        {
+          label: 'Sold Price (USD)',
+          data: soldAuctions.map(a => parsePrice(a.soldFor) / 1000000),
+          borderColor: '#d4af37',
+          backgroundColor: 'rgba(212, 175, 55, 0.1)',
+          borderWidth: 3,
+          fill: true,
+          tension: 0.4,
+          pointRadius: 6,
+          pointHoverRadius: 8,
+          pointBackgroundColor: '#f4d03f',
+          pointBorderColor: '#d4af37',
+          pointBorderWidth: 2,
+        },
+      ],
+    };
+  };
+
+  const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: true,
+        position: 'top',
+        labels: {
+          color: '#d4af37',
+          font: {
+            size: 14,
+            weight: '600',
+          },
+        },
+      },
+      title: {
+        display: true,
+        text: 'Auction Price Trends - Sold Artworks',
+        color: '#d4af37',
+        font: {
+          size: 18,
+          weight: '600',
+        },
+      },
+      tooltip: {
+        backgroundColor: 'rgba(10, 10, 10, 0.9)',
+        titleColor: '#d4af37',
+        bodyColor: '#fff',
+        borderColor: '#d4af37',
+        borderWidth: 1,
+        padding: 12,
+        displayColors: true,
+        callbacks: {
+          label: function(context) {
+            return `Price: $${context.parsed.y.toFixed(2)}M`;
+          },
+        },
+      },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        grid: {
+          color: 'rgba(212, 175, 55, 0.1)',
+        },
+        ticks: {
+          color: '#d4af37',
+          font: {
+            size: 12,
+            weight: '500',
+          },
+          callback: function(value) {
+            return '$' + value + 'M';
+          },
+        },
+      },
+      x: {
+        grid: {
+          color: 'rgba(212, 175, 55, 0.1)',
+        },
+        ticks: {
+          color: '#d4af37',
+          font: {
+            size: 11,
+            weight: '500',
+          },
+          maxRotation: 45,
+          minRotation: 45,
+        },
+      },
+    },
+  };
 
   const getStatusBadge = (status, auction) => {
     switch (status) {
@@ -234,9 +396,9 @@ const Gallery = ({ auctions, setAuctions }) => { // MODIFIED: Added auctions/set
 
     switch (auction.status) {
       case 'upcoming':
-        return <button className="action-button upcoming-notify" onClick={() => setActionView('notify')}>Get Notified</button>;
+        return <button className="action-button upcoming-notify" onClick={() => navigate(`/notify/${auction.id}`)}>Get Notified</button>;
       case 'past':
-        return <button className="action-button past-view" onClick={() => setActionView('saleInfo')}>View Sale Details</button>;
+        return <button className="action-button past-view" onClick={() => navigate(`/sale-details/${auction.id}`)}>View Sale Details</button>;
       default:
         return null;
     }
@@ -245,7 +407,19 @@ const Gallery = ({ auctions, setAuctions }) => { // MODIFIED: Added auctions/set
   // Detailed Auction View
   if (selectedAuction) {
     return (
-      <div className="gallery-detail">
+      <>
+        {/* Navigation Bar */}
+        <header className="gallery-header">
+          <Link to="/" className="logo">Artisan's Gavel</Link>
+          <ul>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/services">Services</Link></li>
+            <li><Link to="/gallery" className="active">Gallery</Link></li>
+            <li><Link to="/articles">Artists</Link></li>
+            <li><Link to="/login" className="login-icon"><FiUser /></Link></li>
+          </ul>
+        </header>
+        <div className="gallery-detail">
         <button className="back-button" onClick={handleBackToGallery}>
           ← Back to Gallery
         </button>
@@ -353,13 +527,26 @@ const Gallery = ({ auctions, setAuctions }) => { // MODIFIED: Added auctions/set
           </div>
         </div>
       </div>
+      </>
     );
   }
 
   // Main Gallery View
   return (
-    <div className="gallery">
-      <div className="gallery-header">
+    <>
+      {/* Navigation Bar */}
+      <header className="gallery-header">
+        <Link to="/" className="logo">Artisan's Gavel</Link>
+        <ul>
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/services">Services</Link></li>
+          <li><Link to="/gallery" className="active">Gallery</Link></li>
+          <li><Link to="/articles">Artists</Link></li>
+          <li><Link to="/login" className="login-icon"><FiUser /></Link></li>
+        </ul>
+      </header>
+      <div className="gallery" style={{ paddingTop: '100px' }}>
+      <div className="gallery-page-header">
         <h1>Art Auction Gallery</h1>
         <p>Discover and bid on exceptional artworks from around the world</p>
       </div>
@@ -390,6 +577,54 @@ const Gallery = ({ auctions, setAuctions }) => { // MODIFIED: Added auctions/set
           Past Auctions ({dataToUse.filter(a => a.status === 'past').length})
         </button>
       </div>
+
+      {/* Advanced Filters */}
+      <div className="advanced-filters">
+        <div className="filter-group">
+          <label htmlFor="artist-filter">Filter by Artist:</label>
+          <select
+            id="artist-filter"
+            value={selectedArtist}
+            onChange={(e) => setSelectedArtist(e.target.value)}
+            className="filter-select"
+          >
+            <option value="all">All Artists ({uniqueArtists.length})</option>
+            {uniqueArtists.map(artist => (
+              <option key={artist} value={artist}>{artist}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="filter-group">
+          <label htmlFor="price-filter">Filter by Price Range:</label>
+          <select
+            id="price-filter"
+            value={priceRange}
+            onChange={(e) => setPriceRange(e.target.value)}
+            className="filter-select"
+          >
+            <option value="all">All Prices</option>
+            <option value="under1m">Under $1M</option>
+            <option value="1m-3m">$1M - $3M</option>
+            <option value="3m-5m">$3M - $5M</option>
+            <option value="over5m">Over $5M</option>
+          </select>
+        </div>
+
+        <button 
+          className="toggle-chart-btn"
+          onClick={() => setShowChart(!showChart)}
+        >
+          {showChart ? 'Hide' : 'Show'} Price Trends Chart
+        </button>
+      </div>
+
+      {/* Price Trends Chart */}
+      {showChart && dataToUse.filter(a => a.status === 'past').length > 0 && (
+        <div className="chart-container">
+          <Line data={generateChartData()} options={chartOptions} />
+        </div>
+      )}
 
       <div className="auctions-grid">
         {filteredAuctions.map(auction => (
@@ -427,7 +662,8 @@ const Gallery = ({ auctions, setAuctions }) => { // MODIFIED: Added auctions/set
           <p>There are no {activeFilter} auctions at the moment.</p>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 };
 

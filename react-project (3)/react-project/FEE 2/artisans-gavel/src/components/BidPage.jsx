@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'; // <-- 1. Import useRef
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { FiUser } from 'react-icons/fi';
 
 const BidPage = ({ auctions }) => {
   // Use useParams to get the ID from the URL (e.g., /bid/1)
@@ -324,7 +325,45 @@ const BidPage = ({ auctions }) => {
   `;
 
   return (
-    <div className="bid-page-container">
+    <>
+      {/* Navigation Bar */}
+      <header style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        padding: '20px 50px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        zIndex: 10000,
+        background: 'rgba(43, 16, 85, 0.9)',
+        backdropFilter: 'blur(10px)'
+      }}>
+        <Link to="/" className="logo" style={{
+          color: '#fff',
+          fontWeight: 700,
+          textDecoration: 'none',
+          fontSize: '1.8em',
+          textTransform: 'uppercase',
+          letterSpacing: '2px'
+        }}>Artisan's Gavel</Link>
+        <ul style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          listStyle: 'none',
+          margin: 0,
+          padding: 0
+        }}>
+          <li style={{ marginLeft: '20px' }}><Link to="/" style={{ textDecoration: 'none', padding: '6px 15px', color: '#fff', borderRadius: '20px' }}>Home</Link></li>
+          <li style={{ marginLeft: '20px' }}><Link to="/services" style={{ textDecoration: 'none', padding: '6px 15px', color: '#fff', borderRadius: '20px' }}>Services</Link></li>
+          <li style={{ marginLeft: '20px' }}><Link to="/gallery" style={{ textDecoration: 'none', padding: '6px 15px', color: '#fff', borderRadius: '20px' }}>Gallery</Link></li>
+          <li style={{ marginLeft: '20px' }}><Link to="/articles" style={{ textDecoration: 'none', padding: '6px 15px', color: '#fff', borderRadius: '20px' }}>Artists</Link></li>
+          <li style={{ marginLeft: '20px' }}><Link to="/login" style={{ textDecoration: 'none', padding: '8px', color: '#fff', borderRadius: '50%', fontSize: '1.2em', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><FiUser /></Link></li>
+        </ul>
+      </header>
+      <div className="bid-page-container" style={{ marginTop: '80px' }}>
       {/* Inline Styles */}
       <style>{inlineStyles}</style>
 
@@ -413,6 +452,7 @@ const BidPage = ({ auctions }) => {
         </ul>
       </div>
     </div>
+    </>
   );
 };
 

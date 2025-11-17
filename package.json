@@ -1,0 +1,11 @@
+{
+  "name": "fee2-project-runner",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "setup": "npm install --prefix \"react-project (3)/react-project/FEE 2/artisans-gavel\"",
+    "dev": "npm run dev --prefix \"react-project (3)/react-project/FEE 2/artisans-gavel\"",
+    "build": "npm run build --prefix \"react-project (3)/react-project/FEE 2/artisans-gavel\"",
+    "preview": "npm run preview --prefix \"react-project (3)/react-project/FEE 2/artisans-gavel\""
+  }
+}

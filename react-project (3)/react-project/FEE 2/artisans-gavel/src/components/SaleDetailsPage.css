@@ -1,0 +1,566 @@
+.sale-details-page {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  min-height: 80vh;
+}
+
+/* Navigation Header */
+.sale-header-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10000;
+  background: rgba(43, 16, 85, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.sale-header-nav .logo {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.8em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.sale-header-nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sale-header-nav ul li {
+  list-style: none;
+  margin-left: 20px;
+}
+
+.sale-header-nav ul li a {
+  text-decoration: none;
+  padding: 6px 15px;
+  color: #fff;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.sale-header-nav ul li a:hover {
+  background: #fff;
+  color: #2b1055;
+}
+
+.sale-header-nav ul li a.login-icon {
+  font-size: 1.2em;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-button {
+  background: #4A5568;
+  color: #F7FAFC;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.back-button:hover {
+  background: #2D3748;
+  transform: translateX(-5px);
+}
+
+.sale-details-container {
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.sale-header {
+  background: linear-gradient(135deg, #48BB78 0%, #38A169 100%);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.sale-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.sale-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.sold-badge {
+  background: #22543D;
+  color: #C6F6D5;
+  padding: 0.5rem 1.25rem;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.sale-subtitle {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.95;
+  font-weight: 300;
+}
+
+.auction-overview {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2.5rem;
+  padding: 2.5rem;
+  background: #F7FAFC;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.overview-image {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  height: fit-content;
+}
+
+.overview-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.overview-details h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2.2rem;
+  color: #2D3748;
+}
+
+.artist-name {
+  color: #718096;
+  font-size: 1.3rem;
+  font-style: italic;
+  margin: 0 0 2rem 0;
+}
+
+.sale-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.stat-item {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #E2E8F0;
+}
+
+.stat-item.highlight {
+  border-left-color: #48BB78;
+  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.15);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #718096;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2D3748;
+}
+
+.final-price {
+  color: #48BB78;
+  font-size: 1.8rem;
+}
+
+.artwork-info {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.artwork-info h3 {
+  margin: 0 0 1rem 0;
+  color: #2D3748;
+  font-size: 1.2rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-label {
+  font-size: 0.85rem;
+  color: #718096;
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 1rem;
+  color: #2D3748;
+  font-weight: 500;
+}
+
+.chart-section {
+  padding: 2.5rem;
+  background: white;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.chart-container {
+  height: 400px;
+  background: #F7FAFC;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.bid-history-section {
+  padding: 2.5rem;
+  background: white;
+}
+
+.bid-history-section h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  color: #2D3748;
+}
+
+.history-description {
+  color: #718096;
+  margin: 0 0 2rem 0;
+  font-size: 1.05rem;
+}
+
+.bid-history-table {
+  background: #F7FAFC;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 80px 1.5fr 2fr 1.5fr 1.5fr;
+  background: #2D3748;
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.header-cell {
+  padding: 1rem 1.25rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-cell:last-child {
+  border-right: none;
+}
+
+.table-body {
+  background: white;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 80px 1.5fr 2fr 1.5fr 1.5fr;
+  border-bottom: 1px solid #E2E8F0;
+  transition: all 0.2s ease;
+}
+
+.table-row:hover {
+  background: #F7FAFC;
+}
+
+.table-row.winning-bid {
+  background: linear-gradient(90deg, #C6F6D5 0%, #F0FFF4 100%);
+  border-left: 4px solid #48BB78;
+}
+
+.table-row.winning-bid:hover {
+  background: linear-gradient(90deg, #9AE6B4 0%, #C6F6D5 100%);
+}
+
+.table-cell {
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #E2E8F0;
+  color: #2D3748;
+}
+
+.table-cell:last-child {
+  border-right: none;
+}
+
+.bid-number {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #4A5568;
+  justify-content: center;
+}
+
+.bid-amount {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #2D3748;
+}
+
+.winning-bid .bid-amount {
+  color: #22543D;
+  font-size: 1.3rem;
+}
+
+.bidder-name {
+  font-weight: 500;
+}
+
+.bid-time {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.bid-time .time {
+  font-weight: 600;
+  color: #2D3748;
+}
+
+.bid-time .date {
+  font-size: 0.85rem;
+  color: #718096;
+}
+
+.bid-status {
+  justify-content: center;
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-badge.winning {
+  background: #22543D;
+  color: #C6F6D5;
+  font-weight: 700;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.status-badge.outbid {
+  background: #FED7D7;
+  color: #742A2A;
+}
+
+.sale-summary {
+  padding: 2.5rem;
+  background: #F7FAFC;
+  border-top: 2px solid #E2E8F0;
+}
+
+.sale-summary h3 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.8rem;
+  color: #2D3748;
+}
+
+.summary-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid #48BB78;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.summary-content p {
+  margin: 0 0 1rem 0;
+  line-height: 1.7;
+  color: #4A5568;
+  font-size: 1.05rem;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content strong {
+  color: #2D3748;
+  font-weight: 600;
+}
+
+.estimate-note {
+  padding-top: 1rem;
+  border-top: 1px solid #E2E8F0;
+  margin-top: 1rem !important;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .auction-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-image img {
+    height: 350px;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 60px 1fr 1.5fr 1fr 1fr;
+    font-size: 0.85rem;
+  }
+
+  .header-cell,
+  .table-cell {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sale-details-page {
+    padding: 1rem;
+    margin: 1rem auto;
+  }
+
+  .sale-header {
+    padding: 2rem 1.5rem;
+  }
+
+  .sale-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .sale-header-content {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .auction-overview {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .overview-image img {
+    height: 250px;
+  }
+
+  .overview-details h2 {
+    font-size: 1.7rem;
+  }
+
+  .sale-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-section {
+    padding: 1.5rem;
+  }
+
+  .chart-container {
+    height: 300px;
+    padding: 1rem;
+  }
+
+  .bid-history-section {
+    padding: 1.5rem;
+  }
+
+  .table-header,
+  .table-row {
+    grid-template-columns: 1fr;
+    font-size: 0.9rem;
+  }
+
+  .table-cell {
+    border-right: none;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0.75rem 1rem;
+  }
+
+  .table-cell:before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #718096;
+    margin-right: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .header-cell {
+    display: none;
+  }
+
+  .table-row {
+    border: 1px solid #E2E8F0;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+  }
+
+  .table-row.winning-bid {
+    border: 2px solid #48BB78;
+  }
+
+  .bid-status {
+    justify-content: flex-start;
+  }
+
+  .sale-summary {
+    padding: 1.5rem;
+  }
+
+  .summary-content {
+    padding: 1.5rem;
+  }
+}

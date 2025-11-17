@@ -1,0 +1,180 @@
+/* Artist Detail Page Styles */
+
+.artist-detail-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  color: #fff;
+  padding-top: 80px;
+}
+
+/* Header */
+.artist-detail-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1.2rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.artist-detail-header .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #d4af37;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.artist-detail-header nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.artist-detail-header nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.artist-detail-header nav a:hover,
+.artist-detail-header nav a.active {
+  color: #d4af37;
+}
+
+.artist-detail-header nav a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #d4af37;
+}
+
+.artist-detail-header .login-icon {
+  font-size: 1.3rem;
+}
+
+/* Content */
+.artist-detail-content {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+.back-btn {
+  background: transparent;
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  padding: 0.6rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  margin-bottom: 2rem;
+}
+
+.back-btn:hover {
+  background: #d4af37;
+  color: #0a0a0a;
+}
+
+.artist-name {
+  font-size: 3rem;
+  color: #d4af37;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.artist-specialty {
+  font-size: 1.3rem;
+  color: #aaa;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.artist-detail-content section {
+  margin-bottom: 2.5rem;
+}
+
+.artist-detail-content h2 {
+  font-size: 1.8rem;
+  color: #d4af37;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 0.5rem;
+}
+
+.artist-bio p {
+  line-height: 1.8;
+  font-size: 1.1rem;
+  color: #ddd;
+}
+
+.artist-exhibitions ul,
+.artist-awards ul {
+  list-style: none;
+  padding: 0;
+}
+
+.artist-exhibitions li,
+.artist-awards li {
+  background: rgba(212, 175, 55, 0.1);
+  padding: 0.8rem 1.2rem;
+  margin-bottom: 0.5rem;
+  border-left: 3px solid #d4af37;
+  font-size: 1rem;
+  color: #eee;
+}
+
+.no-artworks {
+  color: #aaa;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.browse-btn {
+  display: inline-block;
+  background: #d4af37;
+  color: #0a0a0a;
+  padding: 0.8rem 2rem;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.browse-btn:hover {
+  background: #f4d03f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .artist-detail-header nav {
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .artist-name {
+    font-size: 2rem;
+  }
+
+  .artist-specialty {
+    font-size: 1.1rem;
+  }
+
+  .artist-detail-content h2 {
+    font-size: 1.5rem;
+  }
+}

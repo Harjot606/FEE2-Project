@@ -1,0 +1,368 @@
+.notify-page-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  min-height: 80vh;
+}
+
+/* Navigation Header */
+.notify-header-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10000;
+  background: rgba(43, 16, 85, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.notify-header-nav .logo {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.8em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.notify-header-nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notify-header-nav ul li {
+  list-style: none;
+  margin-left: 20px;
+}
+
+.notify-header-nav ul li a {
+  text-decoration: none;
+  padding: 6px 15px;
+  color: #fff;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.notify-header-nav ul li a:hover {
+  background: #fff;
+  color: #2b1055;
+}
+
+.notify-header-nav ul li a.login-icon {
+  font-size: 1.2em;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-button {
+  background: #4A5568;
+  color: #F7FAFC;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.back-button:hover {
+  background: #2D3748;
+  transform: translateX(-5px);
+}
+
+.notify-content {
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.notify-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.notify-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.notify-header .subtitle {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.95;
+  font-weight: 300;
+}
+
+.auction-preview {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2rem;
+  padding: 2rem;
+  background: #F7FAFC;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.preview-image {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.preview-image img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.upcoming-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #F59E0B;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.preview-details h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  color: #2D3748;
+}
+
+.preview-details .artist {
+  color: #718096;
+  font-size: 1.2rem;
+  font-style: italic;
+  margin: 0 0 1.5rem 0;
+}
+
+.auction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.info-item .label {
+  font-weight: 600;
+  color: #4A5568;
+}
+
+.info-item .value {
+  font-weight: 700;
+  color: #2D3748;
+  font-size: 1.1rem;
+}
+
+.notification-form {
+  padding: 2.5rem 2rem;
+}
+
+.notification-form h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.8rem;
+  color: #2D3748;
+}
+
+.form-description {
+  color: #718096;
+  margin: 0 0 2rem 0;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #4A5568;
+  font-size: 1rem;
+}
+
+.email-input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.email-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.email-input:disabled {
+  background-color: #F7FAFC;
+  cursor: not-allowed;
+}
+
+.message-box {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  text-align: center;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-box.success {
+  background: #C6F6D5;
+  color: #22543D;
+  border: 2px solid #48BB78;
+}
+
+.message-box.error {
+  background: #FED7D7;
+  color: #742A2A;
+  border: 2px solid #E53E3E;
+}
+
+.notify-submit-button {
+  width: 100%;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.notify-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.notify-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.info-box {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #EBF4FF;
+  border-radius: 8px;
+  border-left: 4px solid #4299E1;
+}
+
+.info-box h4 {
+  margin: 0 0 1rem 0;
+  color: #2C5282;
+  font-size: 1.1rem;
+}
+
+.info-box ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #2D3748;
+}
+
+.info-box li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.info-box li:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .notify-page-container {
+    padding: 1rem;
+    margin: 1rem auto;
+  }
+
+  .notify-header {
+    padding: 2rem 1.5rem;
+  }
+
+  .notify-header h1 {
+    font-size: 2rem;
+  }
+
+  .auction-preview {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .preview-image img {
+    height: 250px;
+  }
+
+  .preview-details h2 {
+    font-size: 1.5rem;
+  }
+
+  .notification-form {
+    padding: 2rem 1.5rem;
+  }
+
+  .notification-form h3 {
+    font-size: 1.5rem;
+  }
+
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

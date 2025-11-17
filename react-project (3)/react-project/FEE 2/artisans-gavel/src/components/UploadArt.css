@@ -1,0 +1,275 @@
+/* Upload Art Page Container */
+.upload-art-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  color: #fff;
+}
+
+/* 🖼 Header Navigation */
+.upload-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  box-sizing: border-box;
+}
+
+.upload-header .logo {
+  color: #d4af37;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.upload-header nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.upload-header nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.upload-header nav a:hover,
+.upload-header nav a.active {
+  color: #d4af37;
+}
+
+.upload-header nav a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #d4af37;
+}
+
+.upload-header .login-icon {
+  font-size: 1.3rem;
+}
+
+/* 🧾 Upload Page Wrapper */
+.upload-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  padding-top: 80px;
+  padding-bottom: 60px;
+  box-sizing: border-box;
+}
+
+/* 🧾 Upload Form Box */
+.upload-container {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  width: 90%;
+  max-width: 700px;
+  padding: 50px 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.upload-container h2 {
+  text-align: center;
+  color: #2b1055;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+/* 🧍 Form Groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #2b1055;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #2b1055;
+  box-shadow: 0 0 4px #2b1055;
+}
+
+/* 🖼 Drop Zone for Image Upload */
+.drop-zone {
+  border: 2px dashed #2b1055;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  background-color: #f8f8f8;
+  color: #555;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.drop-zone:hover {
+  background-color: #ece9ff;
+}
+
+.drop-zone input[type="file"] {
+  display: none;
+}
+
+/* 🖼 Image Preview Grid */
+.preview-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  justify-content: center;
+}
+
+.preview-image {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #2b1055;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 🖋 Submit Button */
+.submit-btn {
+  display: block;
+  width: 100%;
+  background-color: #2b1055;
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #3f1d7c;
+  transform: scale(1.02);
+}
+
+/* 🧭 RESPONSIVE STYLES */
+
+/* 📱 Tablets and Small Laptops */
+@media (max-width: 1024px) {
+  header {
+    padding: 15px 60px;
+  }
+
+  .upload-container {
+    padding: 40px 30px;
+  }
+}
+
+/* 📱 Tablets */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 40px;
+  }
+
+  header ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .upload-page {
+    padding-top: 130px;
+  }
+
+  .upload-container {
+    width: 92%;
+    padding: 35px 25px;
+  }
+
+  .upload-container h2 {
+    font-size: 1.7rem;
+  }
+
+  .preview-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* 📱 Mobile Phones */
+@media (max-width: 480px) {
+  header {
+    padding: 15px 20px;
+  }
+
+  header ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .upload-page {
+    padding-top: 120px;
+  }
+
+  .upload-container {
+    width: 90%;
+    padding: 25px 20px;
+  }
+
+  .upload-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  .preview-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+    padding: 10px;
+  }
+}
