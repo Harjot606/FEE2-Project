@@ -1,0 +1,563 @@
+.gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.gallery-header h1 {
+  font-size: 2.5rem;
+  color: #fafafa;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.gallery-header p {
+  font-size: 1.1rem;
+  color: #fbfcfd;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #E2E8F0;
+  background: white;
+  color: #4A5568;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  min-width: 160px;
+}
+
+.filter-btn:hover {
+  border-color: #4299E1;
+  color: #4299E1;
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: #4299E1;
+  border-color: #4299E1;
+  color: white;
+  box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+}
+
+.auctions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.auction-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+}
+
+.auction-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #f7fafc;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.auction-card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.status-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.live {
+  background: linear-gradient(135deg, #E53E3E, #FC8181);
+}
+
+.status-badge.upcoming {
+  background: linear-gradient(135deg, #3182CE, #63B3ED);
+}
+
+.status-badge.past {
+  background: linear-gradient(135deg, #718096, #A0AEC0);
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.art-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fafbfc;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.artist-name {
+  color: #000308;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.bid-info {
+  margin-bottom: 1.5rem;
+}
+
+.current-bid {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2D3748;
+  display: block;
+}
+
+.bid-button {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #4299E1, #3182CE);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bid-button:hover {
+  background: linear-gradient(135deg, #3182CE, #2C5AA0);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(49, 130, 206, 0.4);
+}
+
+.no-auctions {
+  text-align: center;
+  padding: 3rem;
+  color: #718096;
+}
+
+.no-auctions h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #4A5568;
+}
+
+/* Detailed Gallery View Styles */
+.gallery-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.back-button {
+  background: #4A5568;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #2D3748;
+  transform: translateY(-2px);
+}
+
+.detail-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.detail-image {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.detail-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.detail-content {
+  padding: 1rem 0;
+}
+
+.detail-header h1 {
+  font-size: 2.5rem;
+  color: #f9fafb;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.detail-header h2 {
+  font-size: 1.5rem;
+  color: #000307;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.price-info {
+  background: #f7fafc;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.current-bid-large {
+  display: block;
+  font-size: 1.5rem;
+  color: #2D3748;
+  margin-bottom: 0.5rem;
+}
+
+.current-bid-large strong {
+  color: #2C5AA0;
+  font-size: 2rem;
+  margin-left: 0.5rem;
+}
+
+.estimate {
+  color: #ff0606;
+  font-size: 1rem;
+}
+
+.art-details {
+  margin-bottom: 2rem;
+}
+
+.art-details h3,
+.description h3 {
+  font-size: 1.25rem;
+  color: #fbfbfb;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.details-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.detail-item .label {
+  font-weight: 600;
+  color: #f5f6fa;
+}
+
+.detail-item .value {
+  color: #718096;
+}
+
+.description p {
+  line-height: 1.6;
+  color: #f8f9fa;
+  font-size: 1.1rem;
+}
+
+.action-section {
+  margin-top: 2rem;
+}
+
+.action-button {
+  width: 100%;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 1.5rem;
+}
+
+.live-bid {
+  background: linear-gradient(135deg, #E53E3E, #FC8181);
+  color: white;
+}
+
+.live-bid:hover {
+  background: linear-gradient(135deg, #C53030, #E53E3E);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.4);
+}
+
+.upcoming-notify {
+  background: linear-gradient(135deg, #3182CE, #63B3ED);
+  color: white;
+}
+
+.upcoming-notify:hover {
+  background: linear-gradient(135deg, #2C5AA0, #3182CE);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(49, 130, 206, 0.4);
+}
+
+.past-view {
+  background: linear-gradient(135deg, #718096, #A0AEC0);
+  color: white;
+}
+
+.past-view:hover {
+  background: linear-gradient(135deg, #4A5568, #718096);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(113, 128, 150, 0.4);
+}
+
+.bid-form {
+  background: #f7fafc;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.bid-form h4 {
+  margin-bottom: 1rem;
+  color: #2D3748;
+}
+
+.bid-input-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.bid-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.submit-bid {
+  padding: 0.75rem 1.5rem;
+  background: #4299E1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.submit-bid:hover {
+  background: #3182CE;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .gallery,
+  .gallery-detail {
+    padding: 1rem;
+  }
+
+  .gallery-header h1 {
+    font-size: 2rem;
+  }
+
+  .filter-buttons {
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    min-width: 140px;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .auctions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card-image {
+    height: 200px;
+  }
+
+  .detail-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .detail-header h1 {
+    font-size: 2rem;
+  }
+
+  .bid-input-group {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .auctions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .filter-btn {
+    width: 200px;
+  }
+}
+
+/* --- NEW STYLES FOR ACTION SECTIONS --- */
+
+.action-content-box {
+  /* These styles are already defined in .bid-form, 
+     which we are co-using. We just add a border and better shadow. */
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-top: 1.5rem; /* Overriding .bid-form's margin-top */
+}
+
+.action-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 0.75rem;
+}
+
+.action-box-header h4 {
+  margin: 0;
+  color: #2D3748;
+  font-size: 1.25rem;
+}
+
+/* This rule hides the old h4 from .bid-form 
+   since we use the new .action-box-header */
+.bid-form h4 {
+  display: none;
+}
+
+.close-action-box {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  color: #A0AEC0;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.close-action-box:hover {
+  color: #2D3748;
+}
+
+/* Styles for Notify Form */
+.notify-form p {
+  color: #4A5568;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.notify-form .submit-bid {
+  /* Re-using .submit-bid class for 'Notify Me' button */
+  background: #3182CE;
+}
+
+.notify-form .submit-bid:hover {
+  background: #2C5AA0;
+}
+
+/* Styles for Sale Info */
+.sale-info p {
+  color: #4A5568;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.sale-details-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.sale-detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #E2E8F0;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.sale-detail-item:last-child {
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.sale-detail-item .label {
+  font-weight: 600;
+  color: #4A5568;
+  font-size: 0.95rem;
+}
+
+.sale-detail-item .value {
+  color: #2C5AA0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}

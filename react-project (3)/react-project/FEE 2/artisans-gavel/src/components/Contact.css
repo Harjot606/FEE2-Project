@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap');
+
+/* Main page container */
+.contact-page {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background-color: #2b1055; /* Solid background for this page */
+    overflow-x: hidden;
+    position: relative;
+    padding: 50px 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    /* Adjusted padding-top to make space for the new fixed navbar */
+    padding-top: 100px; /* Adjust this value if your navbar height changes */
+}
+
+/* ========================================================== */
+/* === START: NEW SCOPED NAVBAR STYLES === */
+/* ========================================================== */
+.contact-page .contact-navbar {
+  position: fixed; /* Keep navbar at the top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 100px; /* Slightly less padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000; /* Ensure it's above other content */
+  background: #2b1055; /* Solid dark purple */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+}
+
+.contact-page .contact-navbar .logo {
+  color: #ffd700; /* Yellow logo text */
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.8em; /* Slightly smaller */
+  text-transform: none; 
+  letter-spacing: 1px;
+}
+
+.contact-page .contact-navbar ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none; /* Ensure no bullets */
+  margin: 0; /* Reset margin */
+  padding: 0; /* Reset padding */
+}
+
+.contact-page .contact-navbar ul li {
+  margin-left: 30px; /* More space between items */
+}
+
+.contact-page .contact-navbar ul li a {
+  text-decoration: none;
+  padding: 5px 0; /* Remove horizontal padding */
+  color: #fff; /* Simple white text */
+  transition: color 0.3s;
+  font-size: 1em; /* Standard font size */
+}
+
+/* Simple text color change on hover */
+.contact-page .contact-navbar ul li a:hover,
+.contact-page .contact-navbar ul li a.active {
+  color: #ffd700; 
+  background: none;
+}
+/* ======================================================== */
+/* === END: NEW SCOPED NAVBAR STYLES === */
+/* ======================================================== */
+
+
+/* "Contact Us" title and paragraph */
+.contact-page .content {
+    max-width: 800px;
+    text-align: center;
+    margin-top: 40px; /* Add margin to push content below navbar padding */
+}
+.contact-page .content h2 {
+    font-size: 3em;
+    color: #fff;
+    font-weight: 500;
+}
+.contact-page .content p {
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 300;
+}
+
+/* Main container for the two columns */
+.contact-page .container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Aligns columns to the top */
+    gap: 50px;
+    margin-top: 30px;
+    margin-left: 0px;
+    background-color: transparent; /* Ensure container itself is transparent */
+}
+
+/* ========================================================== */
+/* === STYLES FOR LEFT COLUMN (Address, Phone, etc.) === */
+/* ========================================================== */
+.contact-page .container .contactInfo {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    background-color: transparent; /* Ensure this column is transparent */
+}
+
+/* Each item: Address, Phone, Email */
+.contact-page .container .contactInfo .box {
+    position: relative;
+    padding: 20px 0;
+    display: flex;
+    cursor: pointer;
+}
+
+/* The white square for the icon */
+.contact-page .container .contactInfo .box .icon {
+    min-width: 60px;
+    height: 60px;
+    background: #fff; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.75em;
+    transition: 0.5s;
+    color: #2b1055; /* Dark icon color */
+    border-radius: 5px; /* Slightly rounded */
+}
+.contact-page .container .contactInfo .box:hover .icon {
+    background: #00bcd4; /* Cyan background on hover */
+    color: #fff; /* White icon on hover */
+}
+
+/* The text next to the icon */
+.contact-page .container .contactInfo .box .text {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    font-size: 1.1em;
+    color: #fff; /* Paragraph text is WHITE */
+    font-weight: 300;
+}
+.contact-page .container .contactInfo .box .text h3 {
+    font-weight: 500;
+    color: #00bcd4; /* Heading text is CYAN */
+}
+
+/* "Connect with Us" title */
+.contact-page .container .contactInfo .txt {
+    color: #fff;
+    margin-top: 50px;
+    font-weight: 500;
+    padding-left: 10px;
+    border-left: 50px solid #00bcd4; /* Cyan border */
+    line-height: 1em;
+}
+
+/* Social Media Icons */
+.contact-page .sci {
+    position: relative;
+    display: flex;
+    gap: 30px;
+    margin: 20px 0;
+}
+.contact-page .sci li {
+    list-style: none;
+}
+.contact-page .sci li a {
+    color: #fff; /* Icons are WHITE */
+    font-size: 2em;
+    transition: 0.5s;
+}
+.contact-page .sci li a:hover {
+    color: #00bcd4; /* Cyan on hover */
+}
+
+/* ========================================================== */
+/* === STYLES FOR RIGHT COLUMN (The Form) === */
+/* ========================================================== */
+.contact-page .container .contactForm {
+    position: relative;
+    width: 40%;
+    background: #fff; /* The ONLY white container */
+    min-height: 100px;
+    padding: 60px;
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+} 
+.contact-page .container .contactForm h2 {
+    font-size: 2em;
+    color: #333; /* Dark text inside white box */
+    font-weight: 500;
+}
+.contact-page .container .contactForm .inputBox {
+    position: relative;
+    width: 100%;
+    margin-top: 20px;
+}
+.contact-page .container .contactForm .inputBox input, 
+.contact-page .container .contactForm .inputBox textarea {
+    width: 100%;
+    padding: 5px 0;
+    font-size: 1.1em;
+    margin: 10px 0;
+    border: none;
+    border-bottom: 2px solid #333; /* Dark line for input */
+    outline: none;
+    resize: none;
+    background: transparent; /* Ensure inputs have transparent background */
+}
+.contact-page .container .contactForm .inputBox span {
+    position: absolute;
+    left: 0;
+    top: 0; /* Align span with top of input area */
+    pointer-events: none;
+    padding: 5px 0;
+    margin: 10px 0;
+    font-size: 1.1em;
+    color: #666; /* Grey placeholder text */
+    transition: 0.5s;
+}
+.contact-page .container .contactForm .inputBox input:focus ~ span, 
+.contact-page .container .contactForm .inputBox textarea:focus ~ span,
+.contact-page .container .contactForm .inputBox input:valid ~ span, 
+.contact-page .container .contactForm .inputBox textarea:valid ~ span {
+    color: #e91e63; /* Pink color on focus */
+    font-size: 0.9em;
+    transform: translateY(-20px);
+}
+.contact-page .container .contactForm .inputBox input[type="submit"] {
+    width: 100px;
+    background:  #2b1055; /* Dark purple button */
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 1.1em;
+    font-weight: 500;
+    border-radius: 5px; /* Add radius to button */
+    transition: background 0.3s ease;
+}
+
+.contact-page .container .contactForm .inputBox input[type="submit"]:hover {
+    background: #3a1a6f; /* Lighter purple on hover */
+}
+
+
+/* Success and Error Messages */
+.contact-page .success-message {
+    display: block;
+    margin-top: 20px;
+    padding: 15px;
+    background: #4CAF50;
+    color: white;
+    text-align: center;
+    font-weight: 500;
+    border-radius: 5px;
+}
+.contact-page .error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px; /* Add space below input for error */
+}
+
+/* Responsive Styles */
+@media (max-width: 991px)
+{
+    .contact-page
+    {
+        padding: 50px;
+        /* Adjust top padding for small screens */
+        padding-top: 100px; /* Reduced padding for smaller navbar */
+    }
+    /* Adjust navbar padding for smaller screens */
+    .contact-page .contact-navbar {
+        padding: 15px 50px;
+    }
+    .contact-page .contact-navbar .logo {
+        font-size: 1.5em;
+    }
+    .contact-page .contact-navbar ul li {
+        margin-left: 20px;
+    }
+    .contact-page .contact-navbar ul li a {
+        font-size: 0.9em;
+    }
+
+    .contact-page .container
+    {
+        flex-direction: column; /* Stack columns */
+    }
+    .contact-page .container .contactInfo,
+    .contact-page .container .contactForm
+    {
+        width: 100%; /* Both columns go full width */
+    }
+    .contact-page .container .contactForm
+    {
+        padding: 50px 30px;
+    }
+}
+
+/* Further adjustments for very small screens */
+@media (max-width: 768px) {
+    .contact-page {
+        padding: 30px;
+        padding-top: 80px; /* Further reduce padding */
+    }
+    .contact-page .contact-navbar {
+        padding: 10px 30px;
+    }
+     .contact-page .contact-navbar ul {
+        /* Basic mobile menu logic could go here if needed */
+        /* For now, just reduce spacing */
+        gap: 10px;
+    }
+    .contact-page .contact-navbar ul li {
+        margin-left: 10px; 
+    }
+     .contact-page .content h2 {
+        font-size: 2em;
+    }
+     .contact-page .content p {
+        font-size: 1em;
+    }
+    .contact-page .container .contactInfo .box .icon {
+        min-width: 50px;
+        height: 50px;
+        font-size: 1.5em;
+    }
+     .contact-page .container .contactInfo .box .text {
+        font-size: 1em;
+     }
+     .contact-page .container .contactInfo .txt {
+        font-size: 1.2em;
+        border-left-width: 30px;
+     }
+     .contact-page .sci li a {
+        font-size: 1.8em;
+     }
+     .contact-page .container .contactForm {
+        padding: 40px 20px;
+     }
+     .contact-page .container .contactForm h2 {
+        font-size: 1.8em;
+     }
+}
